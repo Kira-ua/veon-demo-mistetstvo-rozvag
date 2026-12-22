@@ -1,0 +1,185 @@
+---
+import "@fontsource-variable/piazzolla/opsz.css";
+import "@fontsource/golos-text/400.css";
+import "@fontsource/golos-text/600.css";
+import golosCyr from "@fontsource/golos-text/files/golos-text-cyrillic-400-normal.woff2?url";
+import "../styles/home.css";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import MobileBar from "../components/MobileBar.astro";
+import ProgrammeRow from "../components/ProgrammeRow.astro";
+import FutureLink from "../components/FutureLink.astro";
+import { phone, facebook, programmes, occasions, shows, includes, places, reviews, futureNote } from "../data/content";
+
+const title = "Аніматори на дитяче свято у Львові — Мистецтво Розваг";
+const description = "Виїзні аніматори на дитячі свята у Львові та області: 14 тематичних програм, шоу мильних бульбашок, наукове шоу, фокусники. Подзвоніть: 095-878-4590.";
+
+// Schema.org from client.json facts only: name, phone, area, Facebook. No address, rating or prices.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EntertainmentBusiness",
+      "@id": "#business",
+      name: "Мистецтво Розваг",
+      description: "Виїзні аніматори на дитячі свята у Львові та Львівській області.",
+      telephone: "+380958784590",
+      areaServed: [
+        { "@type": "City", name: "Львів" },
+        { "@type": "AdministrativeArea", name: "Львівська область" },
+      ],
+      sameAs: [facebook],
+      knowsLanguage: "uk",
+      makesOffer: programmes.map((p) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: p.or ? `${p.title} ${p.or}` : p.title },
+      })),
+    },
+    {
+      "@type": "WebSite",
+      name: "Мистецтво Розваг",
+      inLanguage: "uk",
+      publisher: { "@id": "#business" },
+    },
+  ],
+};
+
+const [leadReview, ...otherReviews] = reviews;
+---
+<Base lang="uk" title={title} description={description} metaRec="R-009">
+  <Fragment slot="head">
+    <link rel="preload" href={golosCyr} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" data-rec="R-010" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <SiteHeader slot="header" />
+
+  <Section id="hero" rec="R-001,R-002" class="hero field" labelledby="hero-title">
+    <div class="container hero__grid">
+      <h1 id="hero-title" class="hero__title"><span class="hero__line">Виїзні аніматори</span> <span class="hero__line">на дитяче свято</span> <span class="hero__line">у Львові</span></h1>
+      <p class="hero__lead"><span class="hero__or">або Найцікавіше свято буде у Вас!</span> <span class="hero__where">Приїдемо додому, у садочок, школу чи ресторан — у будь-яку точку Львова чи області.</span></p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--large" href={phone.href} data-rec="R-001,R-011">Подзвонити</a>
+        <a class="hero__phone" href={phone.href} data-rec="R-011">{phone.display}</a>
+        <a class="hero__pick" href="#programs">Обрати програму</a>
+      </div>
+      <a class="hero__bill" href="#programs" data-rec="R-006">Репертуар: 14 програм</a>
+    </div>
+  </Section>
+
+  <Section id="programs" rec="R-002,R-006" class="programs" labelledby="programs-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="programs-title" class="section-title">Репертуар, <span class="or-line">або 14 програм на вибір</span></h2>
+        <p class="section-intro">Аніматор — це актор у сучасному костюмі, який любить дітей і вміє їх гарно та весело розважати. Оберіть виставу, і актори приїдуть до Вас.</p>
+      </div>
+      <ol class="bill" data-programmes>
+        {programmes.map((p, i) => <ProgrammeRow programme={p} index={i} />)}
+      </ol>
+      <button class="btn btn--ink programs__more" type="button" data-programmes-more>Показати всі 14 програм</button>
+    </div>
+  </Section>
+
+  <Section id="occasions" rec="R-002,R-006" class="occasions stage" labelledby="occasions-title">
+    <div class="container occasions__grid">
+      <div class="occasions__lead">
+        <h2 id="occasions-title" class="section-title">Свята і шоу</h2>
+        <p class="section-intro">Організуємо незабутнє свято для Вашої дитини: день народження, новорічне свято, тематичний дитячий корпоратив.</p>
+      </div>
+      <ul class="occasions__list">
+        {occasions.map((o) => (
+          <li><h3 class="occasions__item"><FutureLink note={futureNote}>{o}</FutureLink></h3></li>
+        ))}
+      </ul>
+      <div class="shows">
+        <h3 class="shows__title">Шоу та додатки</h3>
+        <p class="shows__intro">Можуть увійти в програму свята.</p>
+        <ul class="shows__list">
+          {shows.map((s) => (
+            <li><FutureLink note={futureNote}>{s}</FutureLink></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="format" rec="R-002" class="format" labelledby="format-title">
+    <div class="container format__grid">
+      <div class="format__stage">
+        <h2 id="format-title" class="section-title">Сцена, <span class="or-line">або куди ми приїжджаємо</span></h2>
+        <p class="format__places">
+          {places.map((pl, i) => <Fragment><span class="format__place">{i === 0 ? pl[0].toUpperCase() + pl.slice(1) : pl}</span>{i < places.length - 1 ? ", " : "."} </Fragment>)}
+        </p>
+        <p class="format__area">У будь-яку точку Львова чи Львівської області.</p>
+        <p class="format__note">Батьки зможуть відпочити та насолодитися гарним настроєм своєї малечі, а дітки весело розважитися.</p>
+      </div>
+      <div class="format__includes">
+        <h3 class="format__subtitle">Що може входити у свято</h3>
+        <ul class="includes">
+          {includes.map((it) => <li>{it}</li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="reviews" rec="R-002" class="reviews" labelledby="reviews-title">
+    <div class="container">
+      <div class="reviews__head">
+        <h2 id="reviews-title" class="section-title">Що кажуть батьки</h2>
+        <p class="reviews__facts">Досвід роботи від 5 років. Аніматори з педагогічною освітою. Сучасні костюми.</p>
+      </div>
+      <figure class="quote quote--lead">
+        <blockquote><p>{leadReview.text}</p></blockquote>
+        <figcaption><span class="quote__name">{leadReview.name}</span>, {leadReview.who}</figcaption>
+      </figure>
+      <div class="reviews__row">
+        {otherReviews.map((r) => (
+          <figure class="quote">
+            <blockquote><p>{r.text}</p></blockquote>
+            <figcaption><span class="quote__name">{r.name}</span>, {r.who}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="order" rec="R-001,R-002" class="order field" labelledby="order-title">
+    <div class="container order__grid">
+      <div class="order__call">
+        <h2 id="order-title" class="section-title">Замовити свято</h2>
+        <a class="order__phone" href={phone.href} data-rec="R-001,R-011">{phone.display}</a>
+        <div class="order__actions">
+          <a class="btn btn--primary btn--large" href={phone.href} data-rec="R-001,R-011">Подзвонити</a>
+          <a class="btn btn--outline btn--large" href={facebook} target="_blank" rel="noopener">Написати у Facebook</a>
+        </div>
+        <p class="order__hint">Що підготувати до дзвінка: дата, місце, вік і кількість дітей, програма.</p>
+        <p class="order__area">Львів і Львівська область</p>
+      </div>
+      <form class="order-form" data-order-form aria-labelledby="order-form-title" novalidate>
+        <h3 id="order-form-title" class="order-form__title">Залиште контакти</h3>
+        <div class="order-form__field">
+          <label for="order-name">Ім'я</label>
+          <input id="order-name" name="name" type="text" autocomplete="name" placeholder="Як до Вас звертатись?" />
+        </div>
+        <div class="order-form__field">
+          <label for="order-phone">Телефон</label>
+          <input id="order-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+        </div>
+        <div class="order-form__field">
+          <label for="order-topic">Програма або привід <span class="order-form__optional">(необов'язково)</span></label>
+          <input id="order-topic" name="topic" type="text" />
+        </div>
+        <div class="order-form__submit">
+          <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту" class="order-form__send">Надіслати заявку</FutureLink>
+          <p class="order-form__note">Онлайн-заявка з'явиться в повній версії сайту. Або подзвоніть: <a href={phone.href} data-rec="R-011">{phone.display}</a></p>
+        </div>
+      </form>
+    </div>
+  </Section>
+
+  <SiteFooter slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+
+<script src="../scripts/home.ts"></script>

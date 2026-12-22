@@ -1,0 +1,22 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { phone, facebook, futureNote } from "../data/content";
+
+const future = ["Портфоліо", "Аніматори у Львові", "Співпраця для аніматорів", "Контакти", "Політика конфіденційності"];
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__contacts">
+      <a class="wordmark wordmark--light" href="#hero">Мистецтво Розваг</a>
+      <a class="site-footer__phone" href={phone.href} data-rec="R-001,R-011">{phone.display}</a>
+      <a class="site-footer__fb text-link" href={facebook} target="_blank" rel="noopener">Сторінка у Facebook</a>
+      <p class="site-footer__area">Львів і Львівська область</p>
+    </div>
+    <ul class="site-footer__links" aria-label="Розділи сайту">
+      {future.map((label) => (
+        <li><FutureLink note={futureNote}>{label}</FutureLink></li>
+      ))}
+    </ul>
+    <p class="site-footer__copy">© Мистецтво Розваг, з 2015 року</p>
+  </div>
+</footer>

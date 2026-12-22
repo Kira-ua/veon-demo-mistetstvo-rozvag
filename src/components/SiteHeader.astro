@@ -1,0 +1,31 @@
+---
+import { phone } from "../data/content";
+
+const links = [
+  { href: "#programs", label: "Програми" },
+  { href: "#occasions", label: "Свята і шоу" },
+  { href: "#format", label: "Як це проходить" },
+  { href: "#reviews", label: "Відгуки" },
+];
+---
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="wordmark" href="#hero">Мистецтво Розваг</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="menu-toggle__open">Меню</span>
+      <span class="menu-toggle__close">Закрити</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Головне меню" data-rec="R-006">
+      <ul class="site-nav__list">
+        {links.map((l) => (
+          <li><a class="site-nav__link" href={l.href} data-nav>{l.label}</a></li>
+        ))}
+      </ul>
+      <div class="site-nav__actions">
+        <a class="site-nav__tel" href={phone.href} data-rec="R-001,R-011">{phone.display}</a>
+        <a class="btn btn--outline site-nav__order" href="#order" data-nav>Замовити</a>
+        <a class="btn btn--primary site-nav__call" href={phone.href} data-rec="R-001,R-011">Подзвонити</a>
+      </div>
+    </nav>
+  </div>
+</header>

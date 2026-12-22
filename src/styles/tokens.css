@@ -1,0 +1,56 @@
+/* Hallmark · shape: playbill index · genre: editorial · theme: custom · job: hire · idea: "Афіша мандрівного театру: головна — афіша трупи, яка привозить виставу до вас, програми — репертуар, місце свята — сцена" · vibe: "театральна афіша, тепла, ясна, жвава" · paper: #F4F7F6 · accent: #FFC83D · display: Piazzolla · body: Golos Text · hero: custom, crimson curtain field, playbill H1 on the left axis with a yellow «або» line, one call button and the number · nav: sticky paper bar, logo wordmark, four anchors, tel and an outline order button; full-screen menu and a fixed call bar on phones · footer: ink band, one large contact line and one line of links · imagery: none, typography and colour fields carry the page · signature: double titles «…, або …» like the client's programme names · axes: light/roman-serif/chromatic-yellow · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, no client photos exist, so the type scale, the numbered repertoire and the crimson and teal fields do the visual work */
+/* Hallmark · answered F25 · on phones the repertoire shows 6 of 14 rows and a «Показати всі 14 програм» button opens the rest (concept §5 programs, ux/demo-home.md §7); without scripts all 14 are shown */
+/* Client design tokens from design/concept.md (veon-concept colors, fonts). Breakpoints: 768px (tablet), 1024px (desktop), container 1360px. */
+:root {
+  /* colour roles */
+  --color-bg: #F4F7F6;          /* paper */
+  --color-text: #10302F;        /* ink */
+  --color-accent: #FFC83D;      /* «Софіт»: main call button and the «або» lines on crimson, under 5% of a screen */
+  --color-field: #B3123D;       /* «Завіса»: hero and order fields */
+  --color-logo: #E51A4B;        /* wordmark only */
+  --color-stage: #0D5151;       /* dark teal scene: occasions */
+  --color-muted: #4A6260;       /* captions, field borders */
+  --color-tint: #FBEEF0;        /* reviews backdrop */
+  --color-line: #C5D3D1;        /* hairlines, decorative */
+  --color-on-field: #F4F7F6;    /* text on crimson, teal and ink */
+  --color-accent-ink: #10302F;  /* text on the yellow accent */
+  --color-field-deep: #8E0E30;  /* pressed state of crimson elements */
+  --color-accent-deep: #F2B21C; /* hover state of the yellow button */
+  --color-line-on-dark: rgb(244 247 246 / 0.28);
+
+  /* type */
+  --font-display: "Piazzolla Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-1: 1rem;       /* 16 */
+  --fs-2: 1.25rem;    /* 20 */
+  --fs-3: 1.5625rem;  /* 25 */
+  --fs-4: 2.4375rem;  /* 39 */
+  --fs-5: 3.8125rem;  /* 61 */
+  --fs-h1: clamp(2.25rem, 1.2rem + 5.6vw, 6.25rem);
+  --fs-h2: clamp(2.25rem, 1.4rem + 3vw, 3.8125rem);
+  --fs-small: 0.875rem;
+
+  /* shape and space */
+  --radius: 4px;
+  --space-1: 0.5rem;   /* 8 */
+  --space-2: 1rem;     /* 16 */
+  --space-3: 1.5rem;   /* 24 */
+  --space-4: 2.5rem;   /* 40 */
+  --space-5: 4rem;     /* 64 */
+  --space-6: 6rem;     /* 96 */
+  --space-7: 9rem;     /* 144 */
+  --space: clamp(1.5rem, 0.4rem + 4.4vw, 4rem); /* page gutters 24 → 64 */
+  --container: 1360px;
+  --header-h: 72px;
+  --bar-h: 64px;
+  --tap: 48px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-fast: 220ms;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+}

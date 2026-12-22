@@ -1,0 +1,24 @@
+---
+import FutureLink from "./FutureLink.astro";
+import type { Programme } from "../data/content";
+import { futureNote } from "../data/content";
+
+interface Props { programme: Programme; index: number; }
+const { programme: p, index } = Astro.props;
+const full = p.or ? `${p.title} ${p.or}` : p.title;
+const extra = index >= 6;
+---
+<li class="bill__row" data-reveal data-extra={extra ? "" : undefined} style={`--reveal-delay:${(index % 6) * 40}ms`}>
+  <div class="bill__head">
+    <span class="bill__num" aria-hidden="true">{index + 1}</span>
+    <h3 class="bill__title">{p.title}{p.or && <Fragment> <span class="bill__or">{p.or}</span></Fragment>}</h3>
+    {p.season && <p class="bill__season">{p.season} програма</p>}
+  </div>
+  <div class="bill__body">
+    <p class="bill__text">{p.text}</p>
+    <div class="bill__actions">
+      <a class="btn btn--outline" href="#order" data-order-programme={full} aria-label={`Замовити програму ${full}`}>Замовити</a>
+      <FutureLink note={futureNote} class="bill__more">Детальніше</FutureLink>
+    </div>
+  </div>
+</li>
